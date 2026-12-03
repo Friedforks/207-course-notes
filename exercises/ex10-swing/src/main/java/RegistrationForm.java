@@ -1,4 +1,5 @@
-import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -32,13 +33,19 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel panel = new JPanel(new GridLayout(3, 1));
+    panel.setBorder(BorderFactory.createEmptyBorder(6, 10, 6, 10));
+    for (String label : new String[] {"First name:", "Last name:"}) {
+      JPanel row = new JPanel();
+      row.add(new JLabel(label));
+      row.add(new JTextField(12));
+      panel.add(row);
+    }
+
+    JPanel buttons = new JPanel();
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+    panel.add(buttons);
     return panel;
   }
 
